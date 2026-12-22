@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql://tomato:tomato@db:5432/tomato
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: ${JWT_SECRET:-dev-only-change-me-please-32-bytes-min}
+      EVAL_HOOKS: "1"
+      OFFER_TTL: ${OFFER_TTL:-30}
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_started}
+  db:
+    image: postgres:16
+    environment: {POSTGRES_USER: tomato, POSTGRES_PASSWORD: tomato, POSTGRES_DB: tomato}
+    healthcheck: {test: ["CMD","pg_isready","-U","tomato"], interval: 3s, retries: 20}
+  redis:
+    image: redis:7
