@@ -38,11 +38,11 @@ The queue pops destructively; a job lost in a crash is re-queued by a sweeper th
 ETA is straight-line distance × 1.3 at 6 m/s. Delay reasons are rules; the LLM only phrases facts, and an answer
 naming the wrong status is replaced by a template. No history of rider positions is kept.
 
-##env.example
-Name	Value
+## env.example
+Name	        Value
 DATABASE_URL	the Postgres internal URL
-REDIS_URL	the Key Value internal URL
-JWT_SECRET	any long random string
+REDIS_URL	    the Key Value internal URL
+JWT_SECRET	    any long random string
 WEBHOOK_SECRET	whsec_aiopen_r2_test
-EVAL_HOOKS	1
+EVAL_HOOKS	    1
 ANTHROPIC_API_KEY	optional, for AI support answers
